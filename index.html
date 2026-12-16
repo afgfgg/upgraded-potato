@@ -1,73 +1,73 @@
-<!DOCTYPE html>
+<！doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#2f6f4e" />
-<title>静阅 · 本地小说阅读平台</title>
-<style>
-:root {
-  --accent: #2f6f4e;
-  --accent-soft: rgba(47, 111, 78, 0.12);
+<头>头>
+元元字符集="UTF-8"/>
+<meta  name="视口"内容="="width=设备宽度，初始比例=1.0，最大比例=1.0，用户可缩放=无，viewport-fit=cover""/>
+width=设备宽度，初始比例=覆盖 name="主题颜色"meta 内容=""#2f6f4e"/>
+<标题>静阅 · 本地小说阅读平台</标题>
+<风格>
+：root{
+--accent:#2f6f4e; 没有一个字母.
+--accent-soft: rgba(47, 111, 78, 0.12); 没有一个字母.
   --bg: #f6f7f5;
-  --card: #ffffff;
-  --text: #1f2421;
-  --muted: #7a847e;
-  --border: rgba(0, 0, 0, 0.08);
-  --nav-h: 62px;
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+--CARD：#ffffff；
+--text：#1f2421；
+--静音：#7a847e；
+--边界：rgba(0，0，0.08)；
+--nav-h:62px；
+  --safe-bottom: env(安全区内底, 0px);
 }
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body {
-  margin: 0; padding: 0; width: 100%; height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  background: var(--bg); color: var(--text); overflow: hidden;
+*{box-sizing:border-box；-webkit-tap-highlight-脸色：透明；}
+HTML，正文{
+边缘：0；填充：0；宽度：100%；高度：100%；
+字体系列：-apple-system、BlinkMacSystemFont、“Segoe UI”、“Pingfang SC”、“平野无GB”、“Microsoft Yahei”、无衬线；
+背景：var(--bg)；颜色：var(--text)；溢出：隐藏；
 }
-button, input, select, textarea { font-family: inherit; color: inherit; }
-button { cursor: pointer; border: none; background: none; }
-.hidden { display: none !important; }
+按钮，输入，选择，文本区域{font-family:继承；颜色:inherit；}
+按钮{光标：指针；边框：无；背景：无；}
+隐藏的{显示:无!重要;}
 
-/* App shell */
-#app {
-  position: relative; width: 100%; height: 100%;
-  display: flex; flex-direction: column; background: var(--bg);
+#应用程序{
+#app{
+位置：相对；宽度：100%；高度：100%；
+显示：柔性；柔性方向：列；背景：var(--bg)；
 }
-.view-container {
-  flex: 1; overflow-y: auto; overflow-x: hidden;
+.view-container{ 如何使用
+没有任何其他形式的信息.
   padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
-  -webkit-overflow-scrolling: touch;
+-webkit-溢出-滚动：触摸；
 }
-.page-view {
-  min-height: 100%; padding: 14px 14px 20px;
+.page-view{
+最小高度：100%；填料：14px14px20px；
 }
 
 /* Top headers */
-.page-header {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; margin-bottom: 12px;
+.page-header{
+显示：弹性；对齐项目：居中；对齐内容：间距；
+间隙：10px；底边距：12px；
 }
-.page-title { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
-.header-actions { display: flex; align-items: center; gap: 8px; }
-.pill-btn {
+.page-标题{font-size:22px；font-重量:800；letter-spacing:0.5px；}
+.标头操作
+.pill-btn{
   padding: 7px 12px; border-radius: 999px; background: var(--card);
-  border: 1px solid var(--border); font-size: 13px; font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+border:1px solid var(--border)；字体大小：13px；字体重量：600；
+box-
 }
-.pill-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+.pill-btn.主要的 { background: var(--accent); 颜色没有任何的border-颜色: transparent; }
 
-/* Today read banner */
-.read-today-card {
-  display: flex; align-items: center; justify-content: space-between;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 75%, #000));
-  color: #fff; padding: 14px 16px; border-radius: 16px; margin-bottom: 12px;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
-  cursor: pointer;
+/*今天阅读横幅*/
+.今日读卡
+显示：弹性；对齐项目：居中；对齐内容：间距；
+背景：线性梯度(135度，var(-acent)，颜色混合(在srgb中，var(-acent)75%，#000))；
+颜色：#fff；填充：14px16px；边框半径：16px；底边距：12px；
+箱形阴影：
+光标：指针；
 }
-.read-today-card .label { font-size: 12px; opacity: 0.88; }
-.read-today-card .time { font-size: 20px; font-weight: 800; margin-top: 2px; }
-.read-today-card .arrow { font-size: 13px; opacity: 0.9; }
+.今日读卡.标木
+.今日读卡.时间
+.今日读卡.箭头
 
-/* Groups & filters */
+/*组和筛选器*/
 .toolbar-row {
   display: flex; gap: 8px; align-items: center; margin-bottom: 12px;
   overflow-x: auto; padding-bottom: 2px;
@@ -75,9 +75,9 @@ button { cursor: pointer; border: none; background: none; }
 .group-chip {
   flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
   background: var(--card); border: 1px solid var(--border);
-  font-size: 12px; font-weight: 600; color: var(--muted);
+  font-size: 12px; font-weight: 600; 颜色: var(--muted);
 }
-.group-chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+.group-chip.active { background: var(--accent); 颜色: #fff; border-color: transparent; }
 .search-input {
   flex: 1; min-width: 110px; padding: 8px 12px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--card); font-size: 13px; outline: none;
