@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#2f6f4e" />
-<title>静阅 · 本地小说阅读平台</title>
+<title>总要从文字里汲取点什么</title>
 <style>
 :root {
   --accent: #2f6f4e;
@@ -27,146 +27,56 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; }
 .hidden { display: none !important; }
 
-#app {
-  position: relative; width: 100%; height: 100%;
-  display: flex; flex-direction: column; background: var(--bg);
-}
-.view-container {
-  flex: 1; overflow-y: auto; overflow-x: hidden;
-  padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
-  -webkit-overflow-scrolling: touch;
-}
+#app { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; background: var(--bg); }
+.view-container { flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px); -webkit-overflow-scrolling: touch; }
 .page-view { min-height: 100%; padding: 14px 14px 20px; }
-.page-header {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; margin-bottom: 12px;
-}
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .page-title { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
-.pill-btn {
-  padding: 7px 12px; border-radius: 999px; background: var(--card);
-  border: 1px solid var(--border); font-size: 13px; font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-}
+.pill-btn { padding: 7px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); font-size: 13px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
 .pill-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
 
-.read-today-card {
-  display: flex; align-items: center; justify-content: space-between;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 75%, #000));
-  color: #fff; padding: 14px 16px; border-radius: 16px; margin-bottom: 12px;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
-  cursor: pointer;
-}
+.read-today-card { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 75%, #000)); color: #fff; padding: 14px 16px; border-radius: 16px; margin-bottom: 12px; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent); cursor: pointer; }
 .read-today-card .label { font-size: 12px; opacity: 0.88; }
 .read-today-card .time { font-size: 20px; font-weight: 800; margin-top: 2px; }
 .read-today-card .arrow { font-size: 13px; opacity: 0.9; }
 
-.toolbar-row {
-  display: flex; gap: 8px; align-items: center; margin-bottom: 12px;
-  overflow-x: auto; padding-bottom: 2px;
-}
-.group-chip {
-  flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
-  background: var(--card); border: 1px solid var(--border);
-  font-size: 12px; font-weight: 600; color: var(--muted);
-}
+.toolbar-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; }
+.group-chip { flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); }
 .group-chip.active { background: var(--accent); color: #fff; border-color: transparent; }
-.search-input {
-  flex: 1; min-width: 110px; padding: 8px 12px; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--card); font-size: 13px; outline: none;
-}
+.search-input { flex: 1; min-width: 110px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 13px; outline: none; }
 
-.books-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 10px;
-}
+.books-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
 .book-card { position: relative; display: flex; flex-direction: column; min-width: 0; }
-.book-cover {
-  position: relative; width: 100%; aspect-ratio: 3 / 4.3;
-  border-radius: 10px; overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
-  background-size: cover; background-position: center;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: 8px 7px; color: #fff;
-  cursor: pointer;
-}
-.book-cover::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.42));
-  pointer-events: none;
-}
-.book-cover-text {
-  position: relative; z-index: 1; font-size: 12px; font-weight: 700;
-  line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 4px rgba(0,0,0,0.45);
-}
-.book-cover-bottom {
-  position: relative; z-index: 1; font-size: 10px; opacity: 0.92;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
-}
+.book-cover { position: relative; width: 100%; aspect-ratio: 3 / 4.3; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.10); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 7px; color: #fff; cursor: pointer; }
+.book-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.42)); pointer-events: none; }
+.book-cover-text { position: relative; z-index: 1; font-size: 12px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+.book-cover-bottom { position: relative; z-index: 1; font-size: 10px; opacity: 0.92; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
 .book-meta { padding-top: 6px; }
-.book-title {
-  font-size: 13px; font-weight: 700; line-height: 1.3;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  overflow: hidden; word-break: break-all;
-}
+.book-title { font-size: 13px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
 .book-progress { font-size: 11px; color: var(--muted); margin-top: 2px; }
-.book-more-btn {
-  position: absolute; right: 2px; bottom: 24px; width: 24px; height: 24px;
-  border-radius: 50%; background: rgba(255,255,255,0.85); color: #333;
-  font-size: 15px; line-height: 22px; text-align: center; z-index: 3;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
+.book-more-btn { position: absolute; right: 2px; bottom: 24px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.85); color: #333; font-size: 15px; line-height: 22px; text-align: center; z-index: 3; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
 
-.bottom-nav {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  height: calc(var(--nav-h) + var(--safe-bottom));
-  padding-bottom: var(--safe-bottom);
-  background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
-  display: grid; grid-template-columns: repeat(4, 1fr);
-}
-.nav-item {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; font-size: 11px; color: var(--muted); font-weight: 600;
-}
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: calc(var(--nav-h) + var(--safe-bottom)); padding-bottom: var(--safe-bottom); background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: var(--muted); font-weight: 600; }
 .nav-item .icon { font-size: 19px; line-height: 1; }
 .nav-item.active { color: var(--accent); }
 
-.overlay {
-  position: fixed; inset: 0; z-index: 100;
-  background: rgba(0,0,0,0.45); display: flex; align-items: flex-end;
-  justify-content: center;
-}
-.sheet {
-  width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
-  background: var(--card); border-radius: 18px 18px 0 0; padding: 16px 16px 22px;
-  box-shadow: 0 -6px 28px rgba(0,0,0,0.18);
-}
+.overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.45); display: flex; align-items: flex-end; justify-content: center; }
+.overlay.center { align-items: center; padding: 18px; }
+.sheet { width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto; background: var(--card); border-radius: 18px 18px 0 0; padding: 16px 16px 22px; box-shadow: 0 -6px 28px rgba(0,0,0,0.18); }
 .sheet-title { font-size: 16px; font-weight: 800; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
 .form-row { margin-bottom: 12px; }
 .form-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-.form-input, .form-select, .form-textarea {
-  width: 100%; padding: 10px 12px; border-radius: 10px;
-  border: 1px solid var(--border); background: #fafbfa; font-size: 14px; outline: none;
-}
+.form-input, .form-select, .form-textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #fafbfa; font-size: 14px; outline: none; }
 .form-textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
 .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
-.btn {
-  padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
-  background: #eef0ee; color: #333;
-}
+.btn { padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; background: #eef0ee; color: #333; }
 .btn.primary { background: var(--accent); color: #fff; }
 .btn.danger { background: #fdeaea; color: #c0392b; }
 
-.stats-page {
-  position: fixed; inset: 0; z-index: 90; background: var(--bg);
-  overflow-y: auto; padding: 14px 14px 40px;
-}
-.chart-card {
-  background: var(--card); border-radius: 14px; padding: 14px;
-  margin-bottom: 12px; border: 1px solid var(--border);
-}
+.stats-page { position: fixed; inset: 0; z-index: 90; background: var(--bg); overflow-y: auto; padding: 14px 14px 40px; }
+.chart-card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
 .chart-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; }
 .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; }
 .bar-label { width: 86px; flex: 0 0 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -174,162 +84,86 @@ button { cursor: pointer; border: none; background: none; }
 .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
 .bar-val { width: 56px; text-align: right; color: var(--muted); font-size: 11px; }
 
-.reader-view {
-  position: fixed; inset: 0; z-index: 80;
-  display: flex; flex-direction: column;
-  background: #fff; color: #000;
-  user-select: none;
-}
+.reader-view { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; background: #fff; color: #000; user-select: none; overscroll-behavior: contain; }
 .reader-view.night { background: #000 !important; color: #fff !important; }
-.reader-topbar {
-  height: 46px; flex: 0 0 auto; display: flex; align-items: center;
-  justify-content: space-between; padding: 0 10px;
-  background: inherit; color: inherit; border-bottom: 1px solid rgba(128,128,128,0.18);
-  z-index: 5;
-}
+.reader-topbar { height: 46px; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: inherit; color: inherit; border-bottom: 1px solid rgba(128,128,128,0.18); z-index: 5; }
 .reader-topbar .title { font-size: 14px; font-weight: 700; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .reader-topbar button { padding: 6px 9px; font-size: 13px; font-weight: 600; color: inherit; }
-.reader-stage {
-  position: relative; flex: 1; overflow: hidden;
-  display: flex; align-items: stretch; justify-content: center;
-}
-.reader-page {
-  position: relative; width: 100%; height: 100%;
-  padding: 20px 22px 26px; overflow-y: auto;
-  white-space: pre-wrap; word-break: break-word; z-index: 2;
-  background-color: inherit;
-}
+.reader-stage { position: relative; flex: 1; overflow: hidden; display: flex; align-items: stretch; justify-content: center; touch-action: pan-y; }
+.reader-page { position: relative; width: 100%; height: 100%; padding: 20px 22px 26px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; z-index: 2; background-color: inherit; user-select: text; -webkit-user-select: text; overscroll-behavior: contain; }
 .reader-view.bg-image .reader-page { background-size: cover; background-position: center; }
-.reader-view.bg-image::before {
-  content: ""; position: absolute; inset: 0; background: rgba(255,255,255,0.55); pointer-events: none; z-index: 1;
-}
+.reader-view.bg-image::before { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,0.55); pointer-events: none; z-index: 1; }
 .reader-view.night.bg-image::before { background: rgba(0,0,0,0.68); }
 .reader-page.vertical { overflow-y: auto; }
-.reader-hotzone-left, .reader-hotzone-right, .reader-hotzone-center {
-  position: absolute; top: 46px; bottom: 0; z-index: 4;
-}
-.reader-hotzone-left { left: 0; width: 27%; }
-.reader-hotzone-right { right: 0; width: 27%; }
-.reader-hotzone-center { left: 27%; right: 27%; }
+.reader-hotzone-left, .reader-hotzone-right, .reader-hotzone-center { pointer-events: none; }
+.reader-paragraph { cursor: text; }
 
-.hl-mark {
-  background: rgba(255, 214, 70, 0.48); border-radius: 3px;
-  box-shadow: inset 0 -1px 0 rgba(180,130,0,0.35);
-}
-.reader-view.night .hl-mark { background: rgba(255, 214, 70, 0.28); }
+.hl-mark { border-radius: 3px; cursor: pointer; padding: 0 1px; }
+.hl-yellow { background: rgba(255,235,59,0.55); }
+.hl-green { background: rgba(76,175,80,0.35); }
+.hl-blue { background: rgba(33,150,243,0.30); }
+.hl-pink { background: rgba(233,30,99,0.28); }
+.hl-underline { background: transparent; border-bottom: 2px solid #e91e63; }
+.hl-wavy { background: transparent; text-decoration: underline wavy #2196f3; }
+.hl-strike { background: transparent; text-decoration: line-through #f44336; }
+.reader-view.night .hl-yellow { background: rgba(255,235,59,0.30); }
+.reader-view.night .hl-green { background: rgba(76,175,80,0.25); }
+.reader-view.night .hl-blue { background: rgba(33,150,243,0.25); }
+.reader-view.night .hl-pink { background: rgba(233,30,99,0.25); }
 
-.bookmark-item {
-  position: absolute; z-index: 8; width: 52px; height: 52px;
-  background-size: contain; background-repeat: no-repeat; background-position: center;
-  cursor: grab; touch-action: none; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.25));
-}
+.bookmark-item { position: absolute; z-index: 8; width: 52px; height: 52px; background-size: contain; background-repeat: no-repeat; background-position: center; cursor: grab; touch-action: none; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.25)); }
 .bookmark-item.editing { outline: 2px dashed var(--accent); border-radius: 8px; cursor: move; }
-.bookmark-item .resize-handle {
-  position: absolute; right: -7px; bottom: -7px; width: 18px; height: 18px;
-  border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px;
-  display: flex; align-items: center; justify-content: center; touch-action: none;
-}
+.bookmark-item .resize-handle { position: absolute; right: -7px; bottom: -7px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; touch-action: none; }
 
-.reader-settings {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
-  background: #e9f0e6; color: #222;
-  border-radius: 18px 18px 0 0; padding: 14px 16px calc(18px + var(--safe-bottom));
-  max-height: 72vh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,0.22);
-}
+.reader-settings { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; background: #e9f0e6; color: #222; border-radius: 18px 18px 0 0; padding: 14px 16px calc(18px + var(--safe-bottom)); max-height: 76vh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,0.22); }
 .reader-settings.night { background: #181a19; color: #eee; }
 .rs-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; }
 .rs-label { width: 44px; flex: 0 0 auto; color: #5d6a60; font-weight: 600; }
 .reader-settings.night .rs-label { color: #9aa59d; }
 .rs-scroll { display: flex; align-items: center; gap: 8px; overflow-x: auto; flex: 1; padding-bottom: 2px; }
-.rs-chip {
-  flex: 0 0 auto; padding: 5px 11px; border-radius: 999px; background: #fff;
-  border: 1px solid rgba(0,0,0,0.08); font-size: 12px; font-weight: 600;
-}
+.rs-chip { flex: 0 0 auto; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid rgba(0,0,0,0.08); font-size: 12px; font-weight: 600; }
 .reader-settings.night .rs-chip { background: #252826; border-color: #333; color: #eee; }
 .rs-chip.active { background: var(--accent); color: #fff; border-color: transparent; }
-.color-dot {
-  width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.12);
-  flex: 0 0 auto;
-}
+.color-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.12); flex: 0 0 auto; }
 .color-dot.active { border-color: var(--accent); transform: scale(1.08); }
-.bg-thumb {
-  width: 46px; height: 32px; border-radius: 8px; border: 2px solid transparent;
-  background-size: cover; background-position: center; flex: 0 0 auto;
-}
+.bg-thumb { width: 46px; height: 32px; border-radius: 8px; border: 2px solid transparent; background-size: cover; background-position: center; flex: 0 0 auto; }
 .bg-thumb.active { border-color: var(--accent); }
 .slider { flex: 1; accent-color: var(--accent); }
 
-.toc-item {
-  padding: 10px 8px; border-bottom: 1px solid var(--border);
-  font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-}
+.toc-item { padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .toc-item.has-bookmark { filter: brightness(0.7); font-weight: 800; background: rgba(0,0,0,0.04); }
 
-.note-card {
-  background: var(--card); border-radius: 14px; padding: 13px;
-  margin-bottom: 10px; border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-}
-.note-title-input {
-  width: 100%; border: none; outline: none; background: transparent;
-  font-size: 18px; font-weight: 800; margin-bottom: 4px; padding: 0;
-}
+.note-card { background: var(--card); border-radius: 14px; padding: 13px; margin-bottom: 10px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+.note-title-input { width: 100%; border: none; outline: none; background: transparent; font-size: 18px; font-weight: 800; margin-bottom: 4px; padding: 0; }
 .note-time { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-.note-content-area {
-  width: 100%; border: none; outline: none; background: transparent;
-  font-size: 14px; line-height: 1.65; min-height: 64px; resize: vertical;
-}
+.note-content-area { width: 100%; border: none; outline: none; background: transparent; font-size: 14px; line-height: 1.65; min-height: 64px; resize: vertical; }
 .note-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
-.tag-badge {
-  display: inline-block; padding: 2px 8px; border-radius: 999px;
-  background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700;
-}
+.tag-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; }
 
-.audio-card {
-  background: var(--card); border-radius: 16px; padding: 14px;
-  border: 1px solid var(--border); margin-bottom: 12px;
-}
+.audio-card { background: var(--card); border-radius: 16px; padding: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
 .audio-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
 .audio-sub { font-size: 12px; color: var(--muted); }
 .progress-range { width: 100%; margin: 10px 0 4px; accent-color: var(--accent); }
 .audio-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-.audio-list-item {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 13px;
-}
+.audio-list-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 13px; }
 .audio-list-item.active { color: var(--accent); font-weight: 800; }
-.floating-audio {
-  position: fixed; left: 10px; right: 10px; bottom: calc(var(--nav-h) + var(--safe-bottom) + 8px);
-  z-index: 96; background: rgba(255,255,255,0.96); color: #222;
-  border-radius: 14px; padding: 9px 11px; box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-  display: flex; align-items: center; gap: 8px; border: 1px solid var(--border);
-}
+.floating-audio { position: fixed; left: 10px; right: 10px; bottom: calc(var(--nav-h) + var(--safe-bottom) + 8px); z-index: 96; background: rgba(255,255,255,0.96); color: #222; border-radius: 14px; padding: 9px 11px; box-shadow: 0 6px 20px rgba(0,0,0,0.18); display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
 .floating-audio .info { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.settings-section {
-  background: var(--card); border-radius: 14px; padding: 14px;
-  margin-bottom: 12px; border: 1px solid var(--border);
-}
+.settings-section { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
 .settings-section h3 { margin: 0 0 10px; font-size: 14px; }
-.setting-item {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px;
-}
+.setting-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
 .setting-item:last-child { border-bottom: none; }
-.bookmark-preview {
-  width: 56px; height: 56px; background-size: contain; background-repeat: no-repeat; background-position: center;
-}
+.bookmark-preview { width: 56px; height: 56px; background-size: contain; background-repeat: no-repeat; background-position: center; }
 
-.privacy-modal {
-  position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.55);
-  display: flex; align-items: center; justify-content: center; padding: 18px;
-}
-.privacy-box {
-  background: #fff; border-radius: 18px; padding: 20px; max-width: 420px; width: 100%;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.28);
-}
+.privacy-modal { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.privacy-box { background: #fff; border-radius: 18px; padding: 20px; max-width: 420px; width: 100%; box-shadow: 0 16px 40px rgba(0,0,0,0.28); }
 .privacy-box h2 { margin: 0 0 8px; font-size: 18px; }
 .privacy-box p { font-size: 13px; line-height: 1.65; color: #555; margin: 0 0 10px; }
+
+#readerDim { position: fixed; inset: 0; z-index: 85; background: #000; pointer-events: none; opacity: 0; transition: opacity .12s; }
+#readerPullHint { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 98; background: rgba(0,0,0,0.78); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 12px; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: rgba(0,0,0,0.82); color: #fff; padding: 8px 15px; border-radius: 999px; font-size: 13px; z-index: 300; }
 
 @media (min-width: 720px) {
   .books-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -362,7 +196,6 @@ button { cursor: pointer; border: none; background: none; }
           <button class="pill-btn" id="newGroupBtn">分组</button>
         </div>
       </div>
-
       <div class="read-today-card" id="todayReadCard">
         <div>
           <div class="label">今日专注阅读时长</div>
@@ -370,12 +203,10 @@ button { cursor: pointer; border: none; background: none; }
         </div>
         <div class="arrow">查看统计 ›</div>
       </div>
-
       <div class="toolbar-row" id="groupToolbar"></div>
       <div class="toolbar-row">
         <input class="search-input" id="bookshelfSearchInput" placeholder="搜索书名或分组..." />
       </div>
-
       <div class="books-grid" id="booksGrid"></div>
       <input type="file" id="txtFileInput" accept=".txt,text/plain" multiple class="hidden" />
     </section>
@@ -402,7 +233,6 @@ button { cursor: pointer; border: none; background: none; }
         </div>
       </div>
       <input type="file" id="audioFileInput" accept="audio/*" multiple class="hidden" />
-
       <div class="audio-card">
         <div class="audio-title" id="audioNowTitle">未选择音频</div>
         <div class="audio-sub" id="audioNowSub">支持 mp3 / wav / m4a / ogg / flac / aac</div>
@@ -424,7 +254,6 @@ button { cursor: pointer; border: none; background: none; }
           <input type="range" id="audioVolume" class="slider" min="0" max="1" step="0.01" value="0.8" />
         </div>
       </div>
-
       <div class="settings-section">
         <h3>播放列表</h3>
         <div id="audioPlaylist"></div>
@@ -435,7 +264,6 @@ button { cursor: pointer; border: none; background: none; }
       <div class="page-header">
         <div class="page-title">设置</div>
       </div>
-
       <div class="settings-section">
         <h3>外观与主题</h3>
         <div class="setting-item">
@@ -565,15 +393,12 @@ button { cursor: pointer; border: none; background: none; }
     </div>
     <div style="display:flex;align-items:center;gap:4px">
       <button id="readerTocBtn">目录</button>
-      <button id="readerAddBmBtn" title="从屏幕顶部下滑也可添加书签">+书签</button>
+      <button id="readerAddBmBtn">+书签</button>
       <button id="readerSearchBtn">搜索</button>
     </div>
   </div>
   <div class="reader-stage" id="readerStage">
     <div class="reader-page" id="readerPage"></div>
-    <div class="reader-hotzone-left" id="hotLeft"></div>
-    <div class="reader-hotzone-center" id="hotCenter"></div>
-    <div class="reader-hotzone-right" id="hotRight"></div>
   </div>
 </div>
 
@@ -582,6 +407,10 @@ button { cursor: pointer; border: none; background: none; }
   <div class="info" id="floatAudioTitle">音频</div>
   <button class="pill-btn" id="floatCloseBtn">×</button>
 </div>
+
+<div id="readerDim"></div>
+<div id="readerPullHint">下拉添加书签，松手完成</div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
 const DB_NAME = 'SilentReaderDB_v1';
@@ -781,6 +610,14 @@ function addReadingSecond(bookId) {
   d.totalSeconds += 1; d.books[bookId] = (d.books[bookId] || 0) + 1;
   m.totalSeconds += 1; m.days[dk] = (m.days[dk] || 0) + 1; m.books[bookId] = (m.books[bookId] || 0) + 1;
   if (d.totalSeconds % 5 === 0) saveState();
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.add('hidden'), 1600);
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -1463,7 +1300,6 @@ const readerState = {
   autoReadTimer: null,
   autoReadInterval: 3200,
   brightness: 1,
-  highlightsCache: new Set(),
   isTransitioning: false
 };
 
@@ -1472,70 +1308,134 @@ function bindReaderEvents() {
   document.getElementById('readerTocBtn').addEventListener('click', openTocSheet);
   document.getElementById('readerAddBmBtn').addEventListener('click', () => addBookmarkAtCurrentPage());
   document.getElementById('readerSearchBtn').addEventListener('click', readerFullTextSearch);
-  document.getElementById('hotLeft').addEventListener('click', () => turnPage(-1));
-  document.getElementById('hotRight').addEventListener('click', () => turnPage(1));
-  document.getElementById('hotCenter').addEventListener('click', toggleReaderSettingsSheet);
 
   const stage = document.getElementById('readerStage');
+  const pageEl = document.getElementById('readerPage');
+
   let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
-  let topBookmarkStartY = null;
-  let pressTimer = null;
-  let moved = false;
-  let suppressClick = false;
+  let pullActive = false, pullWillBookmark = false;
+  let pressTimer = null, moved = false, suppressClick = false, longPressed = false;
+  let lastTouchX = 0, lastTouchY = 0;
+
+  const hidePullHint = () => {
+    const hint = document.getElementById('readerPullHint');
+    if (hint) hint.style.opacity = 0;
+  };
 
   stage.addEventListener('touchstart', (e) => {
     if (e.target.closest('.bookmark-item.editing')) return;
     const t = e.touches[0];
     touchStartX = t.clientX; touchStartY = t.clientY;
-    touchStartTime = Date.now(); moved = false;
-    topBookmarkStartY = touchStartY < 70 ? touchStartY : null;
+    lastTouchX = t.clientX; lastTouchY = t.clientY;
+    touchStartTime = Date.now();
+    moved = false; longPressed = false;
+    pullActive = touchStartY < 130 && pageEl.scrollTop <= 3;
+    pullWillBookmark = false;
 
-    const target = e.target.closest('.reader-paragraph');
-    if (target) {
+    if (pullActive) {
+      const hint = document.getElementById('readerPullHint');
+      if (hint) hint.style.opacity = 0;
+    }
+
+    const para = e.target.closest('.reader-paragraph');
+    if (para) {
       pressTimer = setTimeout(() => {
-        if (!moved) handleParagraphHighlight(target);
+        if (!moved) {
+          longPressed = true;
+          suppressClick = true;
+          openHighlightDialog('', para);
+          setTimeout(() => suppressClick = false, 300);
+        }
       }, 520);
     }
   }, { passive: true });
 
   stage.addEventListener('touchmove', (e) => {
     const t = e.touches[0];
+    lastTouchX = t.clientX; lastTouchY = t.clientY;
     const dx = t.clientX - touchStartX;
     const dy = t.clientY - touchStartY;
+
     if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
       moved = true;
       if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
     }
-    if (topBookmarkStartY !== null && dy > 55 && Math.abs(dx) < 45) {
-      topBookmarkStartY = null;
-      addBookmarkAtCurrentPage();
+
+    if (pullActive && dy > 10 && dy > Math.abs(dx)) {
+      const hint = document.getElementById('readerPullHint');
+      if (hint) hint.style.opacity = 1;
+      if (dy > 55) pullWillBookmark = true;
+      if (e.cancelable) e.preventDefault();
     }
-  }, { passive: true });
+  }, { passive: false });
 
   stage.addEventListener('touchend', (e) => {
     if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
-    topBookmarkStartY = null;
+    hidePullHint();
+
+    if (pullWillBookmark) {
+      pullWillBookmark = false;
+      suppressClick = true;
+      setTimeout(() => suppressClick = false, 120);
+      addBookmarkAtCurrentPage();
+      return;
+    }
+
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStartX;
     const dy = t.clientY - touchStartY;
     const dt = Date.now() - touchStartTime;
 
+    if (longPressed) return;
+
+    if (window.getSelection && window.getSelection().toString().trim()) {
+      return;
+    }
+
     if (readerState.flipMode !== 'vertical' && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 600) {
       suppressClick = true;
-      setTimeout(() => suppressClick = false, 80);
+      setTimeout(() => suppressClick = false, 100);
       if (dx < 0) turnPage(1); else turnPage(-1);
     }
   }, { passive: true });
 
-  ['hotLeft', 'hotRight', 'hotCenter'].forEach(id => {
-    document.getElementById(id).addEventListener('click', (e) => {
-      if (suppressClick) { e.stopPropagation(); return; }
-    }, true);
+  stage.addEventListener('click', (e) => {
+    if (suppressClick) { e.stopPropagation(); return; }
+    const hl = e.target.closest('[data-hl-id]');
+    if (hl) {
+      e.stopPropagation();
+      openHighlightAction(hl.dataset.hlId);
+      return;
+    }
+    if (window.getSelection && window.getSelection().toString().trim()) return;
+
+    const rect = stage.getBoundingClientRect();
+    const xRatio = (e.clientX - rect.left) / rect.width;
+    if (xRatio < 0.27) turnPage(-1);
+    else if (xRatio > 0.73) turnPage(1);
+    else toggleReaderSettingsSheet();
   });
 
   stage.addEventListener('dblclick', (e) => {
-    const target = e.target.closest('.reader-paragraph');
-    if (target) handleParagraphHighlight(target);
+    const para = e.target.closest('.reader-paragraph');
+    if (para) openHighlightDialog('', para);
+  });
+
+  document.addEventListener('selectionchange', () => {
+    if (!readerVisible) return;
+    const sel = window.getSelection();
+    const text = sel ? sel.toString().trim() : '';
+    if (!text) return;
+    const anchor = sel.anchorNode;
+    const para = anchor && (anchor.nodeType === 1 ? anchor : anchor.parentElement)?.closest('.reader-paragraph');
+    if (!para) return;
+    clearTimeout(bindReaderEvents._selTimer);
+    bindReaderEvents._selTimer = setTimeout(() => {
+      const currentSel = window.getSelection().toString().trim();
+      if (currentSel && currentSel === text) {
+        openHighlightDialog(currentSel, para);
+      }
+    }, 350);
   });
 }
 
@@ -1561,10 +1461,6 @@ async function openReader(bookId, jumpCharOffset = null) {
   readerState.autoRead = false;
   clearInterval(readerState.autoReadTimer);
   readerState.isTransitioning = false;
-
-  readerState.highlightsCache = new Set(
-    state.highlights.filter(h => h.bookId === bookId).map(h => h.text)
-  );
 
   parseChapters(rec.text, meta.customSplitRule);
 
@@ -1596,6 +1492,8 @@ function closeReader() {
   document.getElementById('readerView').classList.add('hidden');
   closeReaderSettingsSheet();
   document.getElementById('floatingAudio').classList.add('hidden');
+  const dim = document.getElementById('readerDim');
+  if (dim) dim.style.opacity = 0;
   currentReadingBookId = null;
   readerVisible = false;
   renderBookshelf();
@@ -1716,6 +1614,32 @@ function renderCurrentChapter(jumpOffsetInChap = 0) {
   renderCurrentPage();
 }
 
+function buildHighlightedParagraphHtml(p, hls) {
+  const ranges = [];
+  (hls || []).forEach(h => {
+    const style = h.style || 'yellow';
+    if (h.paraText === p && typeof h.start === 'number' && typeof h.end === 'number' && h.start >= 0 && h.end > h.start && h.end <= p.length) {
+      ranges.push({ start: h.start, end: h.end, id: h.id, style });
+    } else if (h.text) {
+      const idx = p.indexOf(h.text);
+      if (idx !== -1) ranges.push({ start: idx, end: idx + h.text.length, id: h.id, style });
+    }
+  });
+  ranges.sort((a, b) => a.start - b.start || b.end - a.end);
+  const merged = [];
+  for (const r of ranges) {
+    if (!merged.length || r.start >= merged[merged.length - 1].end) merged.push(r);
+  }
+  let html = '', cursor = 0;
+  for (const r of merged) {
+    if (r.start > cursor) html += escapeHtml(p.slice(cursor, r.start));
+    html += `<span class="hl-mark hl-${escapeHtml(r.style)}" data-hl-id="${escapeHtml(r.id)}">${escapeHtml(p.slice(r.start, r.end))}</span>`;
+    cursor = r.end;
+  }
+  if (cursor < p.length) html += escapeHtml(p.slice(cursor));
+  return html || escapeHtml(p);
+}
+
 function renderCurrentPage() {
   const ch = readerState.chapters[readerState.chapterIndex];
   const page = readerState.pages[readerState.pageIndex];
@@ -1730,10 +1654,10 @@ function renderCurrentPage() {
   pageEl.classList.toggle('vertical', readerState.flipMode === 'vertical');
   pageEl.scrollTop = 0;
 
+  const chapterHls = state.highlights.filter(h => h.bookId === readerState.bookId && h.chapterIndex === readerState.chapterIndex);
   const paras = page.text.split('\n');
   pageEl.innerHTML = paras.map((p, idx) => {
-    const isHl = readerState.highlightsCache?.has(p.trim());
-    return `<div class="reader-paragraph" data-para="${idx}" style="margin-bottom:${readerState.paraSpacing}em;">${isHl ? `<span class="hl-mark">${escapeHtml(p)}</span>` : escapeHtml(p)}</div>`;
+    return `<div class="reader-paragraph" data-para="${idx}" style="margin-bottom:${readerState.paraSpacing}em;">${buildHighlightedParagraphHtml(p, chapterHls)}</div>`;
   }).join('');
 
   renderBookmarksOnPage();
@@ -1767,7 +1691,12 @@ function applyReaderTheme() {
     view.style.backgroundImage = '';
     view.style.backgroundColor = readerState.night ? '#000000' : readerState.bgColor;
   }
-  view.style.filter = readerState.eyeCare ? 'sepia(0.18) contrast(0.96)' : (readerState.brightness < 1 ? `brightness(${readerState.brightness})` : 'none');
+  view.style.filter = readerState.eyeCare ? 'sepia(0.18) contrast(0.96)' : 'none';
+  const dim = document.getElementById('readerDim');
+  if (dim) {
+    const open = !view.classList.contains('hidden');
+    dim.style.opacity = open ? Math.max(0, (1 - readerState.brightness) * 0.75) : 0;
+  }
 }
 
 function turnPage(dir) {
@@ -1869,22 +1798,145 @@ function playPageTransition(oldHTML, oldStyle, dir) {
   }, dur + 30);
 }
 
-function handleParagraphHighlight(el) {
-  const text = el.textContent.trim();
-  if (!text) return;
-  const ch = readerState.chapters[readerState.chapterIndex];
-  const globalOffset = (ch ? ch.start : 0) + (readerState.pages[readerState.pageIndex]?.startOffsetInChap || 0);
-  if (readerState.highlightsCache.has(text)) {
-    readerState.highlightsCache.delete(text);
-    state.highlights = state.highlights.filter(h => !(h.bookId === readerState.bookId && h.chapterIndex === readerState.chapterIndex && h.text === text));
-  } else {
-    readerState.highlightsCache.add(text);
-    state.highlights.push({ id: uid('hl'), bookId: readerState.bookId, chapterIndex: readerState.chapterIndex, chapterTitle: ch ? ch.title : '', text, globalOffset, createdAt: Date.now() });
-  }
-  saveState();
-  renderCurrentPage();
+/* 划线弹窗 */
+function splitSentences(text) {
+  return (text.match(/[^。！？!?…\n]+[。！？!?…]*/g) || [text]).map(s => s.trim()).filter(Boolean);
 }
 
+function openHighlightDialog(prefillText, paraEl) {
+  const paraText = paraEl ? paraEl.textContent.trim() : '';
+  if (!paraText) { showToast('请长按或选择段落文字'); return; }
+
+  const sentences = splitSentences(paraText);
+  const defaultText = prefillText || sentences[0] || paraText;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'overlay center';
+  overlay.innerHTML = `<div class="sheet" style="border-radius:16px;max-width:460px;max-height:80vh">
+    <div class="sheet-title"><span>添加划线</span><button class="pill-btn" id="hlCloseBtn">关闭</button></div>
+    <div class="form-row">
+      <label>点击句子快速填入，或手动编辑要划线的文字</label>
+      <div id="hlSentenceList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
+      <textarea id="hlTextInput" class="form-textarea" style="min-height:70px">${escapeHtml(defaultText)}</textarea>
+    </div>
+    <div class="form-row">
+      <label>划线类型</label>
+      <div id="hlStyleList" class="rs-scroll" style="gap:8px;overflow-x:auto">
+        <button class="rs-chip active" data-style="yellow">荧光黄</button>
+        <button class="rs-chip" data-style="green">浅绿底</button>
+        <button class="rs-chip" data-style="blue">浅蓝底</button>
+        <button class="rs-chip" data-style="pink">浅粉底</button>
+        <button class="rs-chip" data-style="underline">下划线</button>
+        <button class="rs-chip" data-style="wavy">波浪线</button>
+        <button class="rs-chip" data-style="strike">删除线</button>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="hlCancelBtn">取消</button>
+      <button class="btn primary" id="hlSaveBtn">保存划线</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+
+  const textarea = overlay.querySelector('#hlTextInput');
+  const sentenceList = overlay.querySelector('#hlSentenceList');
+  sentenceList.innerHTML = sentences.map((s, i) => `<button class="rs-chip" data-sent="${escapeHtml(s)}">${escapeHtml(s.length > 18 ? s.slice(0,18) + '…' : s)}</button>`).join('');
+  sentenceList.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    textarea.value = btn.dataset.sent;
+  }));
+
+  let selectedStyle = 'yellow';
+  overlay.querySelectorAll('#hlStyleList .rs-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedStyle = btn.dataset.style;
+      overlay.querySelectorAll('#hlStyleList .rs-chip').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  const close = () => overlay.remove();
+  overlay.querySelector('#hlCloseBtn').addEventListener('click', close);
+  overlay.querySelector('#hlCancelBtn').addEventListener('click', close);
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+
+  overlay.querySelector('#hlSaveBtn').addEventListener('click', () => {
+    const text = textarea.value.trim();
+    if (!text) { alert('请输入要划线的文字'); return; }
+    const start = paraText.indexOf(text);
+    if (start === -1) { alert('所选文字不在当前段落内，请从句子列表选择或复制当前段落文字'); return; }
+
+    const ch = readerState.chapters[readerState.chapterIndex];
+    const existing = state.highlights.find(h =>
+      h.bookId === readerState.bookId &&
+      h.chapterIndex === readerState.chapterIndex &&
+      h.paraText === paraText &&
+      h.text === text
+    );
+    if (existing) {
+      existing.style = selectedStyle;
+      existing.updatedAt = Date.now();
+      showToast('已更新划线样式');
+    } else {
+      state.highlights.push({
+        id: uid('hl'),
+        bookId: readerState.bookId,
+        chapterIndex: readerState.chapterIndex,
+        chapterTitle: ch ? ch.title : '',
+        paraText,
+        text,
+        start,
+        end: start + text.length,
+        style: selectedStyle,
+        createdAt: Date.now()
+      });
+      showToast('已添加划线');
+    }
+    saveState();
+    renderCurrentPage();
+    close();
+  });
+}
+
+function openHighlightAction(hlId) {
+  const h = state.highlights.find(x => x.id === hlId);
+  if (!h) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'overlay center';
+  overlay.innerHTML = `<div class="sheet" style="border-radius:16px;max-width:400px">
+    <div class="sheet-title"><span>划线操作</span><button class="pill-btn" id="hlaClose">关闭</button></div>
+    <div style="font-size:13px;line-height:1.6;margin-bottom:12px">${escapeHtml(h.text)}</div>
+    <div class="form-row">
+      <label>更改划线类型</label>
+      <div id="hlaStyles" class="rs-scroll" style="gap:8px;overflow-x:auto">
+        ${[['yellow','荧光黄'],['green','浅绿'],['blue','浅蓝'],['pink','浅粉'],['underline','下划线'],['wavy','波浪线'],['strike','删除线']].map(([v,t]) =>
+          `<button class="rs-chip ${ (h.style||'yellow')===v ? 'active' : ''}" data-style="${v}">${t}</button>`
+        ).join('')}
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn danger" id="hlaDelete">删除划线</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  const close = () => overlay.remove();
+  overlay.querySelector('#hlaClose').addEventListener('click', close);
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  overlay.querySelectorAll('#hlaStyles .rs-chip').forEach(btn => btn.addEventListener('click', () => {
+    h.style = btn.dataset.style;
+    saveState();
+    renderCurrentPage();
+    showToast('划线样式已更新');
+    close();
+  }));
+  overlay.querySelector('#hlaDelete').addEventListener('click', () => {
+    state.highlights = state.highlights.filter(x => x.id !== hlId);
+    saveState();
+    renderCurrentPage();
+    showToast('已删除划线');
+    close();
+  });
+}
+
+/* 书签 */
 function addBookmarkAtCurrentPage() {
   if (!readerState.bookId) return;
   const ch = readerState.chapters[readerState.chapterIndex];
@@ -1897,6 +1949,7 @@ function addBookmarkAtCurrentPage() {
   state.bookmarks.push(bm);
   saveState();
   renderBookmarksOnPage(state.settings.bookmarkMode === 'edit');
+  showToast('已添加书签');
 }
 
 function renderBookmarksOnPage(editNewest = false) {
@@ -1967,6 +2020,47 @@ function enableBookmarkDragResize(el, bm, handle) {
   window.addEventListener('touchend', up);
 }
 
+function openBookmarkListSheet() {
+  const bms = state.bookmarks.filter(b => b.bookId === readerState.bookId).sort((a,b) => (a.charOffset||0)-(b.charOffset||0));
+  const sheet = document.createElement('div');
+  sheet.className = 'overlay';
+  sheet.innerHTML = `<div class="sheet">
+    <div class="sheet-title"><span>本书书签列表</span><button class="pill-btn" data-close>关闭</button></div>
+    ${bms.length ? bms.map((b, i) => {
+      const ch = readerState.chapters[b.chapterIndex];
+      return `<div class="toc-item" data-bm="${b.id}">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700">${escapeHtml(ch ? ch.title : '章节')}</div>
+          <div style="font-size:11px;color:var(--muted)">位置偏移：${b.charOffset || 0} · 第${(b.pageIndex||0)+1}页</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="pill-btn" data-jump="${b.id}">跳转</button>
+          <button class="pill-btn danger" data-del="${b.id}">删除</button>
+        </div>
+      </div>`;
+    }).join('') : `<div style="color:var(--muted);font-size:13px">本书暂无书签</div>`}
+  </div>`;
+  document.body.appendChild(sheet);
+  const close = () => sheet.remove();
+  sheet.querySelector('[data-close]').addEventListener('click', close);
+  sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
+  sheet.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => {
+    const bm = state.bookmarks.find(b => b.id === btn.dataset.jump);
+    if (!bm) return;
+    const pos = locateCharOffset(bm.charOffset || 0);
+    readerState.chapterIndex = pos.chapterIndex;
+    renderCurrentChapter(pos.offsetInChapter);
+    close();
+  }));
+  sheet.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+    state.bookmarks = state.bookmarks.filter(b => b.id !== btn.dataset.del);
+    saveState();
+    renderBookmarksOnPage();
+    close();
+    openBookmarkListSheet();
+  }));
+}
+
 function openTocSheet() {
   const bmSet = new Set(state.bookmarks.filter(b => b.bookId === readerState.bookId).map(b => b.chapterIndex));
   const sheet = document.createElement('div');
@@ -2010,6 +2104,15 @@ function toggleReaderSettingsSheet() {
   el.className = 'reader-settings' + (readerState.night ? ' night' : '');
   el.id = 'readerSettingsSheet';
   el.innerHTML = `
+    <div class="rs-row">
+      <span class="rs-label">导航</span>
+      <div class="rs-scroll">
+        <button class="rs-chip" id="rsOpenToc">查看目录</button>
+        <button class="rs-chip" id="rsOpenBookmarks">书签列表</button>
+        <button class="rs-chip" id="rsAddBm">添加书签</button>
+        <button class="rs-chip" id="rsOpenSearch">全文搜索</button>
+      </div>
+    </div>
     <div class="rs-row">
       <span class="rs-label">亮度</span>
       <input type="range" class="slider" id="rsBrightness" min="0.4" max="1" step="0.02" value="${readerState.brightness}" />
@@ -2080,8 +2183,20 @@ function toggleReaderSettingsSheet() {
   document.body.appendChild(el);
   readerSettingsSheetEl = el;
 
-  el.querySelector('#rsBrightness').addEventListener('input', e => { readerState.brightness = parseFloat(e.target.value); applyReaderTheme(); });
-  el.querySelector('#rsEyeCare').addEventListener('click', e => { readerState.eyeCare = !readerState.eyeCare; e.target.classList.toggle('active', readerState.eyeCare); applyReaderTheme(); });
+  el.querySelector('#rsOpenToc').addEventListener('click', () => { closeReaderSettingsSheet(); openTocSheet(); });
+  el.querySelector('#rsOpenBookmarks').addEventListener('click', () => { closeReaderSettingsSheet(); openBookmarkListSheet(); });
+  el.querySelector('#rsAddBm').addEventListener('click', () => { closeReaderSettingsSheet(); addBookmarkAtCurrentPage(); });
+  el.querySelector('#rsOpenSearch').addEventListener('click', () => { closeReaderSettingsSheet(); readerFullTextSearch(); });
+
+  el.querySelector('#rsBrightness').addEventListener('input', e => {
+    readerState.brightness = parseFloat(e.target.value);
+    applyReaderTheme();
+  });
+  el.querySelector('#rsEyeCare').addEventListener('click', e => {
+    readerState.eyeCare = !readerState.eyeCare;
+    e.target.classList.toggle('active', readerState.eyeCare);
+    applyReaderTheme();
+  });
   el.querySelector('#rsFontDown').addEventListener('click', () => {
     const curOffset = readerState.pages[readerState.pageIndex]?.startOffsetInChap || 0;
     readerState.fontSize = Math.max(12, readerState.fontSize - 2);
@@ -2097,7 +2212,11 @@ function toggleReaderSettingsSheet() {
     closeReaderSettingsSheet(); toggleReaderSettingsSheet();
   });
   el.querySelector('#rsFontFamily').value = readerState.fontFamily;
-  el.querySelector('#rsFontFamily').addEventListener('change', e => { readerState.fontFamily = e.target.value; state.settings.defaultFont = readerState.fontFamily; saveState(); renderCurrentPage(); });
+  el.querySelector('#rsFontFamily').addEventListener('change', e => {
+    readerState.fontFamily = e.target.value;
+    state.settings.defaultFont = readerState.fontFamily;
+    saveState(); renderCurrentPage();
+  });
   el.querySelectorAll('#rsTextColors .color-dot').forEach(btn => btn.addEventListener('click', () => {
     readerState.textColor = btn.dataset.color; renderCurrentPage();
     el.querySelectorAll('#rsTextColors .color-dot').forEach(b => b.classList.toggle('active', b === btn));
